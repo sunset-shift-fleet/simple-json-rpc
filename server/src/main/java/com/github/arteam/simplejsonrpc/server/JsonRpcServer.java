@@ -203,11 +203,11 @@ public class JsonRpcServer {
         if (requestNode.get("id") == null) {
             if (response instanceof SuccessResponse) {
                 return true;
-            } else if (response instanceof ErrorResponse) {
+            } else if (response instanceof ErrorResponse errorResponse) {
                 // Notification request should be a valid JSON-RPC request.
                 // So if we get "Parse error" or "Invalid request"
                 // we can't consider the request as a notification
-                int errorCode = ((ErrorResponse) response).getError().getCode();
+                int errorCode = errorResponse.getError().getCode();
                 if (errorCode != PARSE_ERROR.getCode() && errorCode != INVALID_REQUEST.getCode()) {
                     return true;
                 }
